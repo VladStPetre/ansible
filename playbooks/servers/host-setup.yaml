@@ -192,6 +192,7 @@
         group: root
         mode: "0755"
       loop: "{{ nas_mount_points }}"
+      when: not ansible_mounts | selectattr('mount', 'equalto', item) | list
 
     - name: Configure NAS NFS shares in /etc/fstab
       ansible.builtin.blockinfile:
