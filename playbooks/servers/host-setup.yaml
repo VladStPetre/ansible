@@ -96,6 +96,10 @@
           - python3-debian   # required by deb822_repository module
         state: present
 
+    - name: Refresh apt cache after adding Docker repository
+      ansible.builtin.apt:
+        update_cache: true
+
     - name: Add Docker apt repository (official)
       ansible.builtin.deb822_repository:
         name: docker
