@@ -67,6 +67,8 @@
       - traefik-data
       - wireguard-data
       - z2m-data
+
+
   tasks:
     # ------------------------------------------------------------------
     # 1. System update
@@ -202,6 +204,20 @@
           {{ nas_addr }}:/_Rux /mnt/nas_Rux nfs4 minorversion=1,defaults,soft,nofail,noauto,x-systemd.automount,_netdev,timeo=25,x-systemd.idle-timeout=600,retrans=2  0  0
         backup: true
       notify: Reload systemd and start NAS automounts
+
+    # ------------------------------------------------------------------
+    # 6. Docker networks
+    # ------------------------------------------------------------------
+    - name: Create docker networks
+      community.docker.docker_network:
+        name: "{{ item.name }}"
+        driver: bridge
+        internal: "{{ item.internal | default(false) }}"
+        ipam_config:
+          - subnet: "{{ item.subnet }}"
+        state: present
+      loop: "{{ docker_networks if docker_networks is not string else docker_networks | from_json }}"
+
 
   handlers:
     - name: Reload systemd and start NAS automounts
