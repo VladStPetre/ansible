@@ -8,6 +8,10 @@
     deployer_ssh_public_keys:
       - "{{ deployer_ssh_public_key }}"
 
+    docker_users:
+      - adu
+      - deployer
+
     docker_arch_map:
       x86_64: amd64
       aarch64: arm64
@@ -143,6 +147,13 @@
         create_home: true
         password_lock: true       # no password login, key-only
         state: present
+
+    - name: Add admin users to docker group (run docker without sudo)
+      ansible.builtin.user:
+        name: "{{ item }}"
+        groups: docker
+        append: true             # keep existing groups (sudo, etc.)
+      loop: "{{ docker_users }}"
 
     - name: Install SSH authorized keys for deployer
       ansible.posix.authorized_key:
