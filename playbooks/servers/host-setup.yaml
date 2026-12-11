@@ -13,6 +13,11 @@
       aarch64: arm64
       armv7l: armhf
 
+    nas_mount_points:
+        - /mnt/nas
+        - /mnt/nas_Vlad
+        - /mnt/nas_Rux
+
     # Docker volume layout
     volumes_base_path: /srv/dvls
     volumes_owner: "{{ ansible_user }}"
